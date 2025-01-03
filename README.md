@@ -7,31 +7,31 @@ It also supports bulk downloads: simply provide a list of YouTube URLs, and the 
 
 ## Installation
 
-1. Installer Python
+1. Download Python
 
-   - Téléchargez et installez [Python](https://www.python.org/downloads/)
-   - Lord de l'installation, cochez l'option "Add Python to PATH" pour que Python soit accessible en ligne de commande.
-   - Vérifiez l'installation en exécutant la commande suivante dans votre terminal :
+   - Download and install [Python](https://www.python.org/downloads/)
+   - Installation wizard, check the 'Add Python to PATH' option so that Python is accessible from the command line.
+   - Verify the installation by running the following command in your terminal : 
      ```bash
      python --version
      ```
 
-2. Installer `yt-dlp`
+2. Download `yt-dlp`
 
-   - Ouvrez un terminal et installez le module `yt-dlp` en utilisant `pip` :
+   - Open a terminal and install the `yt-dlp` module using `pip` : 
      ```bash
      pip install yt-dlp
      ```
 
-3. Installer FFmpeg :
+3. Download FFmpeg :
 
-  - Téléchargez la version précompilée de [FFmpeg](https://www.gyan.dev/ffmpeg/builds/) (dossier ffmpeg-git-full.7z)
-  - Extrayez l'archive téléchargée et placez le dossier `bin` de FFmpeg dans la variable d'environnement PATH de votre système.
-  - Vérifiez que FFmpeg est correctement installé en utilisant la commande suivante dans votre terminal :
+  - Download the precompiled version of [FFmpeg](https://www.gyan.dev/ffmpeg/builds/)  (the ffmpeg-git-full.7z folder).
+  - Extract the downloaded archive and add the `bin` folder of FFmpeg to your system's PATH environment variable.
+  - Verify that FFmpeg is correctly installed by using the following command in your terminal : 
     ```bash
     ffmpeg -version
     ```
-4. Télécharger le script :
+4. Download the script : 
 
   ```bash
   git clone https://github.com/HugoHeilmann/converter_yt_mp3.git
@@ -40,9 +40,9 @@ It also supports bulk downloads: simply provide a list of YouTube URLs, and the 
   cd converter_yt_mp3
   ```
 
-5. Exécuter le programme :
+5. Run the program :
 
-   - Vous pouvez maintenant exécuter le script en fournissant une URL ou une liste d'URLs YouTube :
+   - You can now run the script by providing a YouTube URL or a list of YouTube URLs :
      ```bash
      python convert_yt_mp3.py
      ```
@@ -52,8 +52,8 @@ It also supports bulk downloads: simply provide a list of YouTube URLs, and the 
      ```
 ## Auteur
 
-- [Hugo Heilmann](https://github.com/HugoHeilmann), étudiant en 4<sup>ème</sup> à Polytech' Nice-Sophia
+- [Hugo Heilmann](https://github.com/HugoHeilmann), 4<sup>th</sup> year student at Polytech' Nice-Sophia
 
 ## License
 
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](https://github.com/HugoHeilmann/converter_yt_mp3/blob/master/LICENSE) pour plus de détails.
+This project is licensed under the Apache License 2.0. See the [LICENSE](https://github.com/HugoHeilmann/converter_yt_mp3/blob/master/LICENSE) file for more details.
