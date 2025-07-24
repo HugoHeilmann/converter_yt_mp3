@@ -1,12 +1,21 @@
 from flask import Flask, request, render_template, Response
 import yt_dlp
+import sys
 import os
 import time
 from pathlib import Path
 from threading import Thread
 from queue import Queue
 
-app = Flask(__name__)
+def resource_path(relative_path):
+    """Fonction qui retourne le bon chemin selon si l'appli est packagée ou non"""
+    try:
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+app = Flask(__name__, template_folder=resource_path("templates"), static_folder=resource_path("static"))
 progress_queue = Queue()
 
 def get_download_folder():
@@ -65,7 +74,3 @@ def index():
         return render_template("index.html", results=results)
     
     return render_template("index.html")
-
-
-if __name__ == "__main__":
-    app.run(debug=True)
