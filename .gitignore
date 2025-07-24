@@ -192,5 +192,4 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
-bin/ffmpeg.exe
-bin/ffmpeg.exe
+bin
