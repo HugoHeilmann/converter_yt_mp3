@@ -1,0 +1,26 @@
+.checkmark-container {
+    width: 28px;
+    height: 28px;
+}
+
+.checkmark {
+    width: 100%;
+    height: 100%;
+    stroke: limegreen;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    animation: draw 0.5s ease-out forwards;
+}
+
+@keyframes draw {
+    from {
+        stroke-dasharray: 50;
+        stroke-dashoffset: 50;
+    }
+    to {
+        stroke-dasharray: 50;
+        stroke-dashoffset: 0;
+    }
+}

@@ -1,14 +1,18 @@
-from flask import Flask, request, render_template
+from flask import Flask, request, render_template, Response
 import yt_dlp
 import os
+import time
 from pathlib import Path
+from threading import Thread
+from queue import Queue
 
 app = Flask(__name__)
+progress_queue = Queue()
 
 def get_download_folder():
     return str(Path.home() / "Downloads")
 
-def convert_yt_mp3(url):
+def convert_yt_mp3(url, uid):
     destination = get_download_folder()
     ffmpeg_path = os.path.join(os.getcwd(), "bin")
 
@@ -25,23 +29,43 @@ def convert_yt_mp3(url):
         }
         with yt_dlp.YoutubeDL(options) as ydl:
             ydl.download([url])
-        return "✅ Téléchargement et conversion terminés."
+        progress_queue.put(uid)
     except Exception as e:
-        return f"❌ Erreur : {e}"
+        print(f"[ERROR] Download failed for {url}: {e}")
+        progress_queue.put(f"{uid}:error")
+    finally:
+        current_items = list(progress_queue.queue)
+        if uid not in current_items and f"{uid}:error" not in current_items:
+            progress_queue.put(uid)
+
+@app.route("/progress")
+def progress():
+    def event_stream():
+        while True:
+            uid = progress_queue.get()
+            print(f"[PROGRESS SENT] {uid}")
+            yield f"data: {uid}\n\n"
+    return Response(event_stream(), mimetype='text/event-stream')
+
+import uuid
 
 @app.route("/", methods=["GET", "POST"])
 def index():
     results = None
+
     if request.method == "POST":
         urls = request.form.getlist("url")
-        results = []
+        uids = request.form.getlist("uids")
 
-        for url in urls:
+        for url, uid in zip(urls, uids):
             url = url.strip()
             if url.startswith("https://www.youtube.com/watch") and url:
-                results.append(convert_yt_mp3(url))
+                Thread(target=convert_yt_mp3, args=(url, uid)).start()
 
-    return render_template("index.html", results="<br>".join(results)) if results else None
+        return render_template("index.html", results=results)
+    
+    return render_template("index.html")
+
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -15,10 +15,13 @@
     <form method="POST">
         <label>URLs des vidéos :</label>
         <div id="urlFields">
-            <input type="text" name="url" class="url-input" required>
+            <div class="urlFieldsContainer">
+                <input type="text" name="url" class="url-input" placeholder="YouTube URL" required>
+                <div class="loader"></div>
+            </div>
         </div>
 
-        <button type="submit">Convertir</button>
+        <button id="convertBtn" type="submit">Convertir</button>
     </form>
 
     {% if result %}
@@ -29,6 +32,9 @@
         <div class="error">{{ error }}</div>
     {% endif %}
 
+    <script src="/static/components/error-indicator/error-indicator.js"></script>
+    <script src="/static/components/success-indicator/success-indicator.js"></script>
+    <script src="/static/components/loader/loader.js"></script>
     <script src="/static/script.js"></script>
 </body>
 </html>
