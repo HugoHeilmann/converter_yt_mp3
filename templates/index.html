@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertisseur YT-MP3</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Convertisseur YouTube MP3</h1>
+    <p class="intro">
+        Collez le lien d'une vidéo YouTube ci-dessous pour la convertir automatiquement en fichier MP3. Le fichier sera téléchargé dans votre dossier <strong>Téléchargements</strong>.
+    </p>
+
+    <form method="POST">
+        <label>URLs des vidéos :</label>
+        <div id="urlFields">
+            <div class="urlFieldsContainer">
+                <input type="text" name="url" class="url-input" placeholder="YouTube URL" required>
+                <div class="loader"></div>
+            </div>
+        </div>
+
+        <button id="convertBtn" type="submit">Convertir</button>
+    </form>
+
+    {% if result %}
+        <div class="result">{{ result }}</div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <script src="/static/components/error-indicator/error-indicator.js"></script>
+    <script src="/static/components/success-indicator/success-indicator.js"></script>
+    <script src="/static/components/loader/loader.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>

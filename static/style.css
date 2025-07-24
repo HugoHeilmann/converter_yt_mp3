@@ -1,0 +1,99 @@
+body {
+    width: calc(100% - 80px);
+    height: calc(100% - 80px);
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #00ff00;
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #000;
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .intro {
+        font-size: 1.1rem;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #00cd88;
+        line-height: 1.6;
+    }
+
+    form {
+        width: 300px;
+        margin-top: 20px;
+        padding: 20px;
+        border: 1px solid #0f0;
+        background-color: #111;
+
+        label {
+            margin-bottom: 5px;
+            display: block;
+            font-weight: bold;
+        }
+
+        #urlFields {
+            max-height: 300px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+
+            &::-webkit-scrollbar {
+                display: none; /* Chrome, Safari, and Opera */
+            }
+
+            .urlFieldsContainer {
+                width: 99%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                input[type="text"] {
+                    width: 80%;
+                    padding: 10px;
+                    border: 1px solid #0f0;
+                    background-color: #000;
+                    color: #0f0;
+                }
+            }
+        }
+
+        button {
+            background-color: #000;
+            color: #0f0;
+            border: 1px solid #0f0;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+
+            &:hover {
+                background-color: #0f0;
+                color: #000;
+                transition: 0.2s;
+            }
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: #222;
+            color: #444;
+            border-color: #333;
+        }
+
+        .result, .error {
+            margin-top: 20px;
+            background-color: #111;
+            padding: 15px;
+            border-left: 5px solid #0f0;
+        }
+    }
+}
