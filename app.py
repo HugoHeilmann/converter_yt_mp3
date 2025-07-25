@@ -21,9 +21,17 @@ progress_queue = Queue()
 def get_download_folder():
     return str(Path.home() / "Downloads")
 
+def get_ffmpeg_path():
+    if getattr(sys, 'frozen', False):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.abspath('.')
+    
+    return os.path.join(base_path, 'bin')
+
 def convert_yt_mp3(url, uid):
     destination = get_download_folder()
-    ffmpeg_path = os.path.join(os.getcwd(), "bin")
+    ffmpeg_path = get_ffmpeg_path()
 
     try:
         options = {
