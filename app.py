@@ -1,11 +1,15 @@
-from flask import Flask, request, render_template, Response
+from flask import Flask, send_file, request, session, jsonify, render_template, Response
 import yt_dlp
 import sys
 import os
+import io
 import time
 from pathlib import Path
-from threading import Thread
+from threading import Thread, Lock
 from queue import Queue
+
+failed_urls_storage = []
+failed_urls_lock = Lock()
 
 def resource_path(relative_path):
     """Fonction qui retourne le bon chemin selon si l'appli est packagée ou non"""
@@ -16,6 +20,7 @@ def resource_path(relative_path):
     return os.path.join(base_path, relative_path)
 
 app = Flask(__name__, template_folder=resource_path("templates"), static_folder=resource_path("static"))
+app.secret_key = "L1fc1e.L2c'eq'olfe!"
 progress_queue = Queue()
 
 def get_download_folder():
@@ -52,7 +57,31 @@ def convert_yt_mp3(url, uid):
 
     except Exception as e:
         print(f"[ERROR] Download failed for {url}: {e}")
-        progress_queue.put(f"{uid}:error")
+        progress_queue.put(f"{uid}:error:{url}")
+
+@app.route('/register-failed-urls', methods=['POST'])
+def register_failed_urls():
+    urls = request.get_json().get('urls', [])
+    print("[DEBUG] Reçues depuis JS :", urls)
+    with failed_urls_lock:
+        failed_urls_storage.clear()
+        failed_urls_storage.extend(urls)
+    return jsonify({"status": "ok"})
+
+@app.route("/download-error-file")
+def download_error_file():
+    with failed_urls_lock:
+        urls = list(failed_urls_storage)
+    print("[DEBUG] Contenu de session['failed_urls'] :", urls)
+    
+    content = '\n'.join(urls)
+
+    return send_file(
+        io.BytesIO(content.encode('utf-8')),
+        mimetype='text/plain',
+        as_attachment=True,
+        download_name='failed_downloads.txt'
+    )
 
 @app.route("/progress")
 def progress():
@@ -62,8 +91,6 @@ def progress():
             print(f"[PROGRESS SENT] {uid}")
             yield f"data: {uid}\n\n"
     return Response(event_stream(), mimetype='text/event-stream')
-
-import uuid
 
 @app.route("/", methods=["GET", "POST"])
 def index():

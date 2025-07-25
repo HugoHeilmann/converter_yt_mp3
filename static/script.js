@@ -177,10 +177,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    let failed_urls = [];
+
     const eventSource = new EventSource('/progress');
     eventSource.onmessage = (event) => {
         const data = event.data;
-        const [uid, status] = data.includes(':') ? data.split(":") : [data, 'success'];
+        
+        const parts = data.split(':');
+        const uid = parts[0];
+        const status = parts[1] || 'success';
+        const url = parts.slice(2).join(':') || null;
+        
         const input = document.querySelector(`[data-uid="${uid}"]`);
         const loader = input?.closest('.urlFieldsContainer')?.querySelector('.loader');
 
@@ -191,6 +198,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (status === "error") {
             const error = document.createElement('error-indicator');
             loader.appendChild(error);
+
+            if (url) {
+                failed_urls.push(url);
+            }
         } else {
             const success = document.createElement('success-indicator');
             loader.appendChild(success);
@@ -218,6 +229,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Supprimer les autres champs
                 for (let i = 1; i < allContainers.length; i++) {
                     allContainers[i].remove();
+                }
+
+                // Creer le .txt d'erreur
+                if (failed_urls.length > 0) {
+                    // Envoyer les URLs au backend pour stockage temporaire
+                    console.log("Sending failed URLs to server:", failed_urls);
+
+                    fetch('/register-failed-urls', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({ urls: failed_urls })
+                    })
+                    .then(() => {
+                        // Ouvrir une nouvelle page qui télécharge
+                        window.open('/download-error-file', '_blank');
+                    });
+
+                    failed_urls = [];
                 }
 
                 // Réactiver le bouton de soumission
