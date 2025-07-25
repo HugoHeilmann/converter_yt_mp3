@@ -2,6 +2,48 @@ document.addEventListener('DOMContentLoaded', () => {
     validateFormInputs();
 
     const urlFieldsContainer = document.getElementById('urlFields');
+    const fileInput = document.querySelector('input[type="file"]');
+
+    fileInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+
+        if (!file) return;
+        
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            const lines = e.target.result.split(/\r?\n/).filter(line => line.trim() !== '');
+
+            for (const line of lines) {
+                const inputs = Array.from(document.querySelectorAll('.url-input'));
+                const lastInput = inputs[inputs.length - 1];
+
+                lastInput.value = line.trim();
+                lastInput.dispatchEvent(new Event('input'));
+            }
+
+            fileInput.value = '';
+        };
+
+        reader.onerror = function() {
+            alert("❌ Erreur lors de la lecture du fichier.");
+        };
+
+        reader.readAsText(file);
+    });
+
+    function normalizeYouTubeUrl(url) {
+        const trimmed = url.trim();
+        const shortPrefix = "https://youtu.be/";
+        const longPrefix = "https://www.youtube.com/watch?v=";
+
+        if (trimmed.startsWith(shortPrefix)) {
+            const videoId = trimmed.slice(shortPrefix.length);
+            return longPrefix + videoId;
+        }
+
+        return trimmed;
+    }
 
     function addUrlInput() {
         const div = document.createElement('div');
@@ -26,9 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function handleInput(e) {
         const input = e.target;
-        const value = input.value.trim();
+        const value = normalizeYouTubeUrl(input.value.trim());
 
-        if (value.startsWith('https://')) {
+        if (value.startsWith('https://www.youtube.com/watch?v=')) {
             const inputs = Array.from(document.querySelectorAll('.url-input'));
             const lastInput = inputs[inputs.length - 1];
 
@@ -46,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const allValid = Array.from(inputs).every(input => {
             const val = input.value.trim();
-            return val === '' || val.startsWith("https://www.youtube.com/");
+            return val === '' || val.startsWith("https://www.youtube.com/watch?v=") || val.startsWith("https://youtu.be/");
         });
 
         const atLeastOneFilled = Array.from(inputs).some(input => input.value.trim() !== '');
@@ -81,6 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
             input.readOnly = true;
         });
 
+        // Desactiver le file input
+        fileInput.disabled = true;
+
         // Reinitialiser tous les anciens UIDs
         document.querySelectorAll('input[data-uid]').forEach(input => {
             input.removeAttribute('data-uid');
@@ -99,7 +144,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const input = container.querySelector('input');
             const loaderSlot = container.querySelector('.loader');
             
-            if (input.value.trim().startsWith("https://")) {
+            const url = normalizeYouTubeUrl(input.value);
+
+            if (url.startsWith("https://www.youtube.com/watch?v=")) {
+                input.value = url;
+
                 const uid = crypto.randomUUID();
                 input.setAttribute('data-uid', uid);
                 expectedUids.push(uid);
@@ -161,6 +210,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 first.querySelector('.loader').innerHTML = '';
                 first.querySelector('input').removeAttribute('data-uid');
                 first.querySelector('input').readOnly = false;
+
+                // Vider le file input et le reactiver
+                fileInput.value = '';
+                fileInput.disabled = false;
 
                 // Supprimer les autres champs
                 for (let i = 1; i < allContainers.length; i++) {

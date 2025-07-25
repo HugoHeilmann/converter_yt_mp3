@@ -36,6 +36,15 @@ body {
             font-weight: bold;
         }
 
+        .file-input {
+            width: 85%;
+            cursor: pointer;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #0f0;
+            transition: all 0.2s ease;
+        }
+
         #urlFields {
             max-height: 300px;
             margin-bottom: 15px;
