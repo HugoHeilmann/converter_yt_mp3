@@ -38,14 +38,13 @@ def convert_yt_mp3(url, uid):
         }
         with yt_dlp.YoutubeDL(options) as ydl:
             ydl.download([url])
-        progress_queue.put(uid)
+
+        print(f"[SUCCESS] Download completed for {url}")
+        progress_queue.put(f"{uid}:success")
+
     except Exception as e:
         print(f"[ERROR] Download failed for {url}: {e}")
         progress_queue.put(f"{uid}:error")
-    finally:
-        current_items = list(progress_queue.queue)
-        if uid not in current_items and f"{uid}:error" not in current_items:
-            progress_queue.put(uid)
 
 @app.route("/progress")
 def progress():
