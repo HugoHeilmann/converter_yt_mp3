@@ -37,9 +37,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const shortPrefix = "https://youtu.be/";
         const longPrefix = "https://www.youtube.com/watch?v=";
 
+        let videoId;
+
         if (trimmed.startsWith(shortPrefix)) {
-            const videoId = trimmed.slice(shortPrefix.length);
+            videoId = trimmed.slice(shortPrefix.length).split("&")[0];
             return longPrefix + videoId;
+        } 
+
+        if (trimmed.startsWith(longPrefix)) {
+            videoId = trimmed.slice(longPrefix.length).split("&")[0];
+            return longPrefix + videoId
         }
 
         return trimmed;
